@@ -1,14 +1,15 @@
 tasks = ["one","two","three"]
 
 def show_tasks():
-    print("my tasks: ")
-    for task in tasks:
-        print(task)
+    with open("tasks.txt","r") as file:
+        for line in file:
+            print(line)
+    pause = input("Press Enter to Continue")
 
 def add_task():
-    task = input("Add a Task: ")
-    tasks.append(task)
-    print("Task Added.")
+    task = input("Add Task: ")
+    with open("tasks.txt","a") as file:
+        file.write(task + "\n")
 
 def menu():
     print("==================")
